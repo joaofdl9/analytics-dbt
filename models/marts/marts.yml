@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: fact_stock_expense
+    description: |
+      Stock expense fact table for cost analysis and BI reporting.
+
+      **Business Purpose**: Track material consumption and costs
+      **Grain**: One row per stock movement (outbound transactions)
+      **Use Cases**: Cost center analysis, material consumption tracking, PPE management
+
+    config:
+      tags: [financial_controlling, cost]
+
+  - name: fact_budget_entries
+    description: |
+      Budget and accounting entries fact table for financial controlling.
+
+      **Business Purpose**: Track journal entries with cost allocation
+      **Grain**: One row per accounting entry (aggregated by entry number and cost center)
+      **Use Cases**: Budget tracking, cost allocation, expense categorization
+
+    config:
+      tags: [financial_controlling, budget]
+
+  - name: fact_tax_compliance
+    description: |
+      Tax compliance validation fact table for fiscal auditing.
+
+      **Business Purpose**: Validate tax calculations on purchase invoices
+      **Grain**: One row per invoice line item
+      **Use Cases**: PIS/COFINS compliance, ICMS validation, IPI verification, audit reporting
+
+      **Key Features**:
+      - Multiple tax compliance rules (PIS, COFINS, ICMS, IPI)
+      - Automatic validation logic
+      - Compliance status indicators
+
+    config:
+      tags: [financial_controlling, tax, compliance]
+
+  - name: fact_accounts_receivable
+    description: |
+      Accounts receivable fact table for cash flow management.
+
+      **Business Purpose**: Track customer receivables and payments
+      **Grain**: One row per receivable movement
+      **Use Cases**: Cash flow analysis, aging reports, collection management, payment tracking
+
+    config:
+      tags: [financial_controlling, accounts_receivable]

@@ -1,0 +1,33 @@
+name: 'dbt_gasto_estoque_demo'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_gasto_estoque_demo'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_gasto_estoque_demo:
+    sources:
+      +schema: sources
+      +materialized: view
+    staging:
+      +schema: staging
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  dbt_gasto_estoque_demo:
+    +schema: seeds

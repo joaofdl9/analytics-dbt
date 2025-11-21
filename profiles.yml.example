@@ -1,0 +1,13 @@
+dbt_gasto_estoque_demo:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: seu_usuario
+      password: sua_senha
+      port: 5432
+      dbname: dbt_demo
+      schema: public
+      threads: 4
+      keepalives_idle: 0

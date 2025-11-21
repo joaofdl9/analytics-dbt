@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: Dados brutos do sistema ERP (dados anonimizados para demonstração)
+    schema: seeds
+    tables:
+      - name: raw_stock_movements
+        description: Movimentações de estoque
+
+      - name: raw_cost_centers
+        description: Cadastro de centros de custo
+
+      - name: raw_stock_requisitions
+        description: Requisições de materiais do estoque
+
+      - name: raw_users
+        description: Cadastro de usuários do sistema
+
+      - name: raw_product_families
+        description: Famílias/categorias de produtos
+
+      - name: raw_products
+        description: Cadastro de produtos
+
+      - name: raw_product_classification
+        description: Classificação adicional de produtos (EPI, segurança, etc)
+
+      - name: raw_cost_center_mapping
+        description: Agrupamento de centros de custo
